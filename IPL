@@ -1,8 +1,9 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+
 data = {
-    'season': [2023, 2023, 2023, 2022, 2022, 2022, 2021, 2021, 2021],
+    'season':,
     'team1': ['MI', 'CSK', 'RCB', 'MI', 'KKR', 'CSK', 'DC', 'RCB', 'MI'],
     'team2': ['CSK', 'RCB', 'MI', 'KKR', 'CSK', 'MI', 'MI', 'CSK', 'KKR'],
     'winner': ['MI', 'CSK', 'RCB', 'MI', 'KKR', 'CSK', 'DC', 'RCB', 'MI'],
@@ -15,6 +16,7 @@ data = {
 }
 
 ipl_df = pd.DataFrame(data)
+
 # View the first few rows
 print(ipl_df.head())
 
@@ -23,44 +25,64 @@ print(ipl_df.info())
 
 # Summary statistics
 print(ipl_df.describe())
+
 # Wins by each team
 team_wins = ipl_df['winner'].value_counts()
-print("Team Wins:\n", team_wins)
+print("\nTeam Wins:\n", team_wins)
 
 # Bar plot for team wins
-sns.countplot(data=ipl_df, x='winner', order=team_wins.index)
+plt.figure(figsize=(8, 5))
+sns.countplot(data=ipl_df, x='winner', order=team_wins.index, palette='viridis')
 plt.title("Team Wins in IPL Seasons")
 plt.xlabel("Teams")
 plt.ylabel("Number of Wins")
+plt.tight_layout()
 plt.show()
+
+# Average runs scored by winning team
+avg_runs_by_winner = ipl_df.groupby('winner')['runs_scored'].mean().sort_values(ascending=False)
+print("\nAverage Runs Scored by Winning Team:\n", avg_runs_by_winner.round(2))
+
 # Histogram of runs scored
+plt.figure(figsize=(8, 5))
 plt.hist(ipl_df['runs_scored'], bins=5, color='skyblue', edgecolor='black')
 plt.title("Distribution of Runs Scored")
 plt.xlabel("Runs Scored")
 plt.ylabel("Frequency")
+plt.tight_layout()
 plt.show()
 
 # Box plot for runs scored
+plt.figure(figsize=(8, 5))
 sns.boxplot(data=ipl_df, x='season', y='runs_scored')
 plt.title("Runs Scored Across Seasons")
 plt.xlabel("Season")
 plt.ylabel("Runs Scored")
+plt.tight_layout()
 plt.show()
+
 # Player of the match count
 player_of_match_counts = ipl_df['player_of_match'].value_counts()
-print("Player of the Match Awards:\n", player_of_match_counts)
+print("\nPlayer of the Match Awards:\n", player_of_match_counts)
 
 # Bar plot for Player of the Match awards
+plt.figure(figsize=(10, 5))
 sns.barplot(x=player_of_match_counts.index, y=player_of_match_counts.values)
 plt.title("Player of the Match Awards")
-plt.xticks(rotation=45)
+plt.xticks(rotation=45, ha='right')
 plt.xlabel("Players")
 plt.ylabel("Number of Awards")
+plt.tight_layout()
 plt.show()
-# Correlation between numeric variables
-corr_matrix = ipl_df.corr()
+
+# Correlation between numeric variables (fixed for modern pandas)
+plt.figure(figsize=(6, 4))
+corr_matrix = ipl_df.corr(numeric_only=True)
 sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', fmt='.2f')
 plt.title("Correlation Heatmap")
+plt.tight_layout()
 plt.show()
+
+# Home advantage analysis
 home_advantage = ipl_df[ipl_df['team1'] == ipl_df['winner']]['city'].value_counts()
-print("Home Advantage Analysis:\n", home_advantage)
+print("\nHome Advantage Analysis:\n", home_advantage)
