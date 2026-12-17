@@ -1,6 +1,11 @@
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+
+# Set visual theme and create folder to save charts for GitHub
+sns.set_theme(style="whitegrid")
+os.makedirs("images", exist_ok=True)
 
 data = {
     'season':,
@@ -32,11 +37,12 @@ print("\nTeam Wins:\n", team_wins)
 
 # Bar plot for team wins
 plt.figure(figsize=(8, 5))
-sns.countplot(data=ipl_df, x='winner', order=team_wins.index, palette='viridis')
+sns.countplot(data=ipl_df, x='winner', hue='winner', order=team_wins.index, palette='viridis', legend=False)
 plt.title("Team Wins in IPL Seasons")
 plt.xlabel("Teams")
 plt.ylabel("Number of Wins")
 plt.tight_layout()
+plt.savefig("images/team_wins.png", dpi=300)
 plt.show()
 
 # Average runs scored by winning team
@@ -50,15 +56,17 @@ plt.title("Distribution of Runs Scored")
 plt.xlabel("Runs Scored")
 plt.ylabel("Frequency")
 plt.tight_layout()
+plt.savefig("images/runs_histogram.png", dpi=300)
 plt.show()
 
 # Box plot for runs scored
 plt.figure(figsize=(8, 5))
-sns.boxplot(data=ipl_df, x='season', y='runs_scored')
+sns.boxplot(data=ipl_df, x='season', y='runs_scored', hue='season', palette='pastel', legend=False)
 plt.title("Runs Scored Across Seasons")
 plt.xlabel("Season")
 plt.ylabel("Runs Scored")
 plt.tight_layout()
+plt.savefig("images/runs_boxplot.png", dpi=300)
 plt.show()
 
 # Player of the match count
@@ -67,20 +75,22 @@ print("\nPlayer of the Match Awards:\n", player_of_match_counts)
 
 # Bar plot for Player of the Match awards
 plt.figure(figsize=(10, 5))
-sns.barplot(x=player_of_match_counts.index, y=player_of_match_counts.values)
+sns.barplot(x=player_of_match_counts.index, y=player_of_match_counts.values, hue=player_of_match_counts.index, palette='magma', legend=False)
 plt.title("Player of the Match Awards")
 plt.xticks(rotation=45, ha='right')
 plt.xlabel("Players")
 plt.ylabel("Number of Awards")
 plt.tight_layout()
+plt.savefig("images/player_of_match.png", dpi=300)
 plt.show()
 
-# Correlation between numeric variables (fixed for modern pandas)
+# Correlation between numeric variables
 plt.figure(figsize=(6, 4))
 corr_matrix = ipl_df.corr(numeric_only=True)
 sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', fmt='.2f')
 plt.title("Correlation Heatmap")
 plt.tight_layout()
+plt.savefig("images/correlation_heatmap.png", dpi=300)
 plt.show()
 
 # Home advantage analysis
